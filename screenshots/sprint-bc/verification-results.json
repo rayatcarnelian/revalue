@@ -1,0 +1,140 @@
+{
+  "viewports_checked": [
+    {
+      "screen": "home",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-two-tier",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-ondemand",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-tools",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "seller-studio",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales-desk",
+      "viewport": "1440x900",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "home",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-two-tier",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-ondemand",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-tools",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "seller-studio",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales-desk",
+      "viewport": "768x1024",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "home",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-two-tier",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace-ondemand",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-tools",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "seller-studio",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales-desk",
+      "viewport": "390x844",
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "overflow_failures": [],
+  "console_errors": [],
+  "e2e": {
+    "zero_dead_end_banner_visible": true,
+    "custom_sourcing_quote_submitted": true,
+    "quote_basket_item_visible": true,
+    "ticket_live_in_sourcing_desk": true,
+    "dealer_hunt_draft_created": true,
+    "deals_kanban_loaded": true,
+    "grok_csv_imported": true,
+    "approval_queue_loaded": true,
+    "cmd_k_palette_opened": true
+  },
+  "screenshots": [
+    "d:\\revalue\\screenshots\\sprint-bc\\home-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\marketplace-two-tier-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\marketplace-ondemand-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\pdp-tools-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\seller-studio-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\yes-sales-desk-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\home-390px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\marketplace-two-tier-390px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\yes-sales-desk-390px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\quote-basket-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\yes-sales-sourcing-desk-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\yes-sales-deals-kanban-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-bc\\yes-sales-approvals-1440px.png"
+  ]
+}

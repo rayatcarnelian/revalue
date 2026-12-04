@@ -1,0 +1,200 @@
+{
+  "viewports_checked": [
+    {
+      "screen": "home",
+      "route": "/",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace",
+      "route": "/marketplace",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-inspected",
+      "route": "/marketplace/stainless-steel-worktables-with-undershelf-150cm",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-placeholder",
+      "route": "/marketplace/oak-and-steel-bar-stools-set-of-12",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "clearances",
+      "route": "/clearances",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales",
+      "route": "/yes-sales",
+      "viewport": "1440x900",
+      "status": 200,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "screen": "home",
+      "route": "/",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace",
+      "route": "/marketplace",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-inspected",
+      "route": "/marketplace/stainless-steel-worktables-with-undershelf-150cm",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-placeholder",
+      "route": "/marketplace/oak-and-steel-bar-stools-set-of-12",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "clearances",
+      "route": "/clearances",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales",
+      "route": "/yes-sales",
+      "viewport": "768x1024",
+      "status": 200,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "screen": "home",
+      "route": "/",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "screen": "marketplace",
+      "route": "/marketplace",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-inspected",
+      "route": "/marketplace/stainless-steel-worktables-with-undershelf-150cm",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "screen": "pdp-placeholder",
+      "route": "/marketplace/oak-and-steel-bar-stools-set-of-12",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "screen": "clearances",
+      "route": "/clearances",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "screen": "yes-sales",
+      "route": "/yes-sales",
+      "viewport": "390x844",
+      "status": 200,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    }
+  ],
+  "overflow_failures": [],
+  "console_errors": [],
+  "interactions": {
+    "hero_search_stainless_results": 6,
+    "compare_columns_rendered": 2,
+    "saved_cards_rendered": 1,
+    "lightbox_open_and_escape_close": true,
+    "inquiry_recorded_and_journey_shown": true,
+    "inquiry_visible_in_yes_sales": true,
+    "withheld_listing_http_status": 200,
+    "withheld_listing_blocked_not_found_ui": true,
+    "withheld_listing_zero_private_leak": true
+  },
+  "screenshots": [
+    "d:\\revalue\\screenshots\\sprint-a\\home-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\marketplace-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\pdp-inspected-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\pdp-placeholder-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\clearances-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\yes-sales-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\home-768px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\marketplace-768px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\pdp-inspected-768px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\home-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\marketplace-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\pdp-inspected-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\pdp-placeholder-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\clearances-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\yes-sales-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\mobile-menu-390px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\compare-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\inquiry-dialog-1440px.png",
+    "d:\\revalue\\screenshots\\sprint-a\\buyer-journey-1440px.png"
+  ]
+}
