@@ -14,17 +14,39 @@
 - **npm** `>= 10` (verified on npm `11.6.2`)
 - Zero external API keys, database servers or paid services required. Fonts (`Space Grotesk Variable` and `Inter Variable`) and demonstration imagery are hosted locally inside the repository.
 
-### Exact Local Run Instructions
+### Exact Local Run Instructions (Split-Platform Architecture)
+
+ReValue (public customer marketplace) and Yes Sales (private founder OS) run as **two completely separate servers** sharing one synchronized data layer:
 
 ```powershell
 # 1. Install dependencies (if not already installed)
 npm install
 
-# 2. Start the local development server on http://localhost:3000
-npm run dev
+# 2. Terminal 1 — Start Public ReValue Marketplace on http://localhost:3000
+#    (Yes Sales routes are blocked with 404 on this public server)
+npm run dev:revalue
+
+# 3. Terminal 2 — Start Private Yes Sales OS on http://localhost:3001
+#    (Protected by dedicated Founder Login Gate; connects live to ReValue)
+npm run dev:yes-sales
 ```
 
-Open **http://localhost:3000** in your browser.
+- **Public Marketplace (for buyers, sellers & dealers):** `http://localhost:3000`
+- **Private Operations OS (founders only):** `http://localhost:3001`
+
+### Independent Production Deployment (Two Separate Apps / Domains)
+
+```powershell
+# Build & run ReValue public site (e.g. revalue.my)
+npm run build:revalue
+npm run start:revalue
+
+# Build & run Yes Sales private OS (e.g. ops.revalue.my)
+npm run build:yes-sales
+npm run start:yes-sales
+```
+
+Set `APP_SURFACE=revalue` on your public deployment and `APP_SURFACE=yes-sales`, `NEXT_PUBLIC_REVALUE_URL=https://revalue.my`, `YES_SALES_SESSION_SECRET`, and `YES_SALES_FOUNDERS_JSON` (or Supabase Auth) on your private Yes Sales deployment.
 
 ### Quality, Type-Check, Lint, Test & Build Commands
 

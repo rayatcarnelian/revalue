@@ -84,10 +84,10 @@ export function DealerBidFormClient({
         </p>
         <div className="mt-4">
           <Link
-            href="/yes-sales"
+            href="/marketplace"
             className="inline-flex h-10 items-center rounded-lg bg-forest px-4 text-xs font-semibold text-ivory hover:bg-forest-hover"
           >
-            Inspect live bid ranking in Yes Sales →
+            Return to ReValue Marketplace →
           </Link>
         </div>
       </div>

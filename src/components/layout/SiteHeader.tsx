@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
-  ArrowUpRight,
   Bookmark,
   ChevronDown,
   Menu,
@@ -17,6 +16,7 @@ import {
 import { SECTORS } from "@/domain/vocabulary";
 import { cn } from "@/lib/cn";
 import { useTray } from "@/components/providers/TrayProvider";
+import { ReValueLogo } from "@/components/brand/ReValueLogo";
 
 const PRIMARY_LINKS = [
   { href: "/marketplace", label: "Explore marketplace" },
@@ -63,13 +63,9 @@ export function SiteHeader() {
             </span>
             All-Malaysia B2B Equipment Recovery &amp; On-Demand Sourcing — Fictional demonstration data.
           </p>
-          <Link
-            href="/yes-sales"
-            className="hidden shrink-0 items-center gap-1 font-medium text-sage transition-colors hover:text-white sm:inline-flex"
-          >
-            Yes Sales Desk
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </Link>
+          <span className="hidden shrink-0 text-[11px] font-medium text-sage/90 sm:inline">
+            Malaysia B2B Marketplace
+          </span>
         </div>
       </div>
 
@@ -78,10 +74,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-5 xl:gap-7">
           <Link
             href="/"
-            className="shrink-0 font-display text-2xl font-semibold tracking-[-0.04em] text-forest"
+            className="inline-flex shrink-0 items-center"
             aria-label="ReValue home"
           >
-            revalue<span className="text-muted">.</span>
+            <ReValueLogo variant="dark" priority />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-5">
@@ -252,8 +248,8 @@ export function SiteHeader() {
               >
                 <div className="overflow-y-auto">
                   <div className="flex items-center justify-between border-b border-line pb-4">
-                    <Dialog.Title className="font-display text-xl font-semibold tracking-tight text-forest">
-                      revalue<span className="text-muted">.</span>
+                    <Dialog.Title className="flex items-center">
+                      <ReValueLogo variant="dark" className="h-7" />
                     </Dialog.Title>
                     <Dialog.Close asChild>
                       <button
@@ -330,12 +326,11 @@ export function SiteHeader() {
 
                 <div className="mt-5 border-t border-line pt-4 text-xs text-muted">
                   <Link
-                    href="/yes-sales"
+                    href="/market-index"
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex items-center gap-1 font-semibold text-forest hover:underline"
                   >
-                    Open Yes Sales Sourcing Desk
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Malaysia Commercial Price Index →
                   </Link>
                 </div>
               </Dialog.Content>

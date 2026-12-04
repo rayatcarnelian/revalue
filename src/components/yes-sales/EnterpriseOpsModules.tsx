@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -31,7 +30,8 @@ export function BidRoomsModule({
   busy,
   runAction,
   navigate,
-}: ModuleActionRunner) {
+  publicReValueUrl = "http://localhost:3000",
+}: ModuleActionRunner & { publicReValueUrl?: string }) {
   const [selectedId, setSelectedId] = useState<string>(snapshot.bidRooms[0]?.id ?? "");
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState("");
@@ -76,8 +76,7 @@ export function BidRoomsModule({
   }
 
   async function copyDealerLink(roomId: string) {
-    const url =
-      typeof window !== "undefined" ? `${window.location.origin}/bid/${roomId}` : `/bid/${roomId}`;
+    const url = `${publicReValueUrl.replace(/\/+$/, "")}/bid/${roomId}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(roomId);
@@ -266,14 +265,15 @@ export function BidRoomsModule({
                   )}
                   {copiedLink === selected.id ? "Link copied" : "Copy Dealer Bid Link"}
                 </button>
-                <Link
-                  href={`/bid/${selected.id}`}
+                <a
+                  href={`${publicReValueUrl.replace(/\/+$/, "")}/bid/${selected.id}`}
                   target="_blank"
+                  rel="noreferrer"
                   className="inline-flex h-8 items-center gap-1 rounded bg-forest px-3 text-[11px] font-semibold text-ivory hover:bg-forest-hover"
                 >
                   Open Dealer Portal
                   <ArrowUpRight className="h-3 w-3" />
-                </Link>
+                </a>
               </div>
             </div>
 

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
-  ArrowLeft,
+  ArrowUpRight,
   Banknote,
   Building2,
   CheckSquare,
@@ -15,6 +15,7 @@ import {
   Handshake,
   Inbox,
   LayoutDashboard,
+  LogOut,
   MessageSquare,
   Moon,
   Package,
@@ -30,6 +31,8 @@ import {
 } from "lucide-react";
 import type { YesSalesWorkspaceSnapshot } from "@/server/repositories/local-demo-repository";
 import type { AiGatewayStatus } from "@/server/ai/provider-gateway";
+import type { FounderSession } from "@/server/auth/founder-session";
+import { ReValueLogo } from "@/components/brand/ReValueLogo";
 import type { YesSalesModule } from "./types";
 import { SourcingDeskModule } from "./SourcingDeskModule";
 import { AiIntelligenceModule } from "./AiIntelligenceModule";
@@ -73,20 +76,32 @@ const NAV_ITEMS: { id: YesSalesModule; label: string; icon: React.ComponentType<
 export function YesSalesWorkspace({
   initialSnapshot,
   gateway,
+  authenticatedFounder,
+  publicReValueUrl,
 }: {
   initialSnapshot: YesSalesWorkspaceSnapshot;
   gateway: AiGatewayStatus;
+  authenticatedFounder: FounderSession;
+  publicReValueUrl: string;
 }) {
+  const router = useRouter();
   const [snapshot, setSnapshot] = useState<YesSalesWorkspaceSnapshot>(initialSnapshot);
   const [activeMod, setActiveMod] = useState<YesSalesModule>("sourcing-desk");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dark, setDark] = useState(true);
-  const [actor, setActor] = useState<"Founder A" | "Founder B">("Founder A");
+  const [actor, setActor] = useState<"Founder A" | "Founder B">(
+    authenticatedFounder.name === "Founder B" ? "Founder B" : "Founder A",
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  async function handleSignOut() {
+    await fetch("/api/yes-sales/auth/logout", { method: "POST" });
+    router.refresh();
+  }
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -206,8 +221,13 @@ export function YesSalesWorkspace({
             }`}
           >
             {sidebarOpen && (
-              <span className="font-display text-sm font-semibold tracking-tight">
-                YES SALES
+              <span className="flex items-center gap-2 font-display text-sm font-semibold tracking-tight">
+                <ReValueLogo
+                  variant={dark ? "light" : "dark"}
+                  markOnly
+                  className="h-5 w-5"
+                />
+                <span>YES SALES</span>
               </span>
             )}
             <button
@@ -271,13 +291,15 @@ export function YesSalesWorkspace({
         </div>
 
         <div className={`border-t p-3 text-xs ${dark ? "border-white/10" : "border-line"}`}>
-          <Link
-            href="/"
+          <a
+            href={publicReValueUrl}
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-2 font-medium text-[#97B39B] hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             {sidebarOpen && <span>Public ReValue</span>}
-          </Link>
+          </a>
         </div>
       </aside>
 
@@ -293,8 +315,8 @@ export function YesSalesWorkspace({
             <span className={dark ? "text-white/50" : "text-muted"}>Yes Sales</span>
             <span className={dark ? "text-white/30" : "text-muted"}>/</span>
             <span className="font-semibold">{activeNav.label}</span>
-            <span className="ml-2 hidden rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-300 md:inline">
-              Local Demo · Unauthenticated
+            <span className="ml-2 hidden rounded border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300 md:inline">
+              Private Founder OS · Synced to ReValue
             </span>
           </div>
 
@@ -344,8 +366,22 @@ export function YesSalesWorkspace({
             </button>
 
             <span className="hidden rounded border border-[#97B39B]/30 px-2 py-1 font-mono text-[10px] text-[#97B39B] lg:inline">
-              {actor}
+              {authenticatedFounder.name} · {authenticatedFounder.role}
             </span>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title="Sign out of Yes Sales"
+              className={`inline-flex h-8 items-center gap-1 rounded border px-2.5 text-[11px] font-medium transition-colors ${
+                dark
+                  ? "border-white/15 bg-white/5 text-white/75 hover:border-red-400/40 hover:text-red-300"
+                  : "border-line bg-ivory text-ink hover:border-red-400 hover:text-red-700"
+              }`}
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Sign out</span>
+            </button>
           </div>
         </header>
 
@@ -362,7 +398,9 @@ export function YesSalesWorkspace({
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {activeMod === "overview" && <OverviewModule {...runnerProps} />}
           {activeMod === "sourcing-desk" && <SourcingDeskModule {...runnerProps} />}
-          {activeMod === "bid-rooms" && <BidRoomsModule {...runnerProps} />}
+          {activeMod === "bid-rooms" && (
+            <BidRoomsModule {...runnerProps} publicReValueUrl={publicReValueUrl} />
+          )}
           {activeMod === "autopilot" && <AutopilotModule {...runnerProps} />}
           {activeMod === "ai-intelligence" && (
             <AiIntelligenceModule {...runnerProps} gateway={gateway} />

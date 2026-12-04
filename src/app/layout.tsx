@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import { getAppSurface } from "@/lib/platform";
 import { TrayProvider } from "@/components/providers/TrayProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CompareTrayBar } from "@/components/layout/CompareTrayBar";
@@ -23,6 +24,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isYesSalesSurface = getAppSurface() === "yes-sales";
+
+  if (isYesSalesSurface) {
+    return (
+      <html lang="en">
+        <body className="min-h-dvh bg-[#111413] text-[#ECEEEB] antialiased">{children}</body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en">
       <body className="flex min-h-dvh flex-col bg-ivory text-ink antialiased">

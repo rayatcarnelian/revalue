@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ReValueLogo } from "@/components/brand/ReValueLogo";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -12,11 +13,8 @@ export function SiteFooter() {
       <div className="rv-container py-14 lg:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link
-              href="/"
-              className="font-display text-2xl font-semibold tracking-[-0.04em] text-ivory"
-            >
-              revalue<span className="text-sage">.</span>
+            <Link href="/" className="inline-flex items-center" aria-label="ReValue home">
+              <ReValueLogo variant="light" className="h-8" />
             </Link>
             <p className="mt-3 font-display text-xl font-medium tracking-tight text-ivory">
               Value does not expire.
@@ -117,11 +115,6 @@ export function SiteFooter() {
               </h2>
               <ul className="mt-3.5 space-y-2.5 text-sm text-ivory/85">
                 <li>
-                  <Link href="/yes-sales" className="hover:text-white">
-                    Yes Sales workspace (demo)
-                  </Link>
-                </li>
-                <li>
                   <Link href="/#how-it-works" className="hover:text-white">
                     How ReValue works
                   </Link>
@@ -129,6 +122,11 @@ export function SiteFooter() {
                 <li>
                   <Link href="/#recovery-services" className="hover:text-white">
                     Recovery pathways
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/market-index" className="hover:text-white">
+                    Malaysia Price Index
                   </Link>
                 </li>
               </ul>

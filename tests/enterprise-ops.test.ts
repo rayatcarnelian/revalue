@@ -7,6 +7,11 @@ import {
   computeSlaAutopilotAlerts,
   generateDealDocumentPack,
 } from "@/domain/ai-engine/deal-automation";
+import {
+  createSessionToken,
+  verifyFounderCredentials,
+  verifySessionToken,
+} from "@/server/auth/founder-session";
 import { operationsRepo, repository } from "@/server/repositories/local-demo-repository";
 
 afterAll(async () => {
@@ -174,5 +179,22 @@ describe("Enterprise Marketplace Infrastructure (Bid Rooms, Price Index, Deal Pa
       alerts.some((a) => a.category === "approval-gate" && a.recommendedModule === "approvals"),
     ).toBe(true);
     expect(alerts.some((a) => a.category === "deal-stall" && Boolean(a.cadenceDraft))).toBe(true);
+  });
+
+  it("6. Yes Sales Founder Auth verifies valid founder credentials, signs HMAC tokens, and rejects tampered tokens", () => {
+    const valid = verifyFounderCredentials("founder-a@revalue.my", "ReValueFounderA!2026");
+    expect(valid).not.toBeNull();
+    expect(valid?.name).toBe("Founder A");
+
+    const wrong = verifyFounderCredentials("founder-a@revalue.my", "wrong-password");
+    expect(wrong).toBeNull();
+
+    const token = createSessionToken(valid!);
+    const decoded = verifySessionToken(token);
+    expect(decoded?.email).toBe("founder-a@revalue.my");
+    expect(decoded?.name).toBe("Founder A");
+
+    const tampered = `${token.slice(0, -4)}XXXX`;
+    expect(verifySessionToken(tampered)).toBeNull();
   });
 });

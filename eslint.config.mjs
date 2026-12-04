@@ -5,7 +5,15 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "node_modules/**", "next-env.d.ts", "scripts/**", "screenshots/**"],
+    ignores: [
+      ".next/**",
+      ".next-revalue/**",
+      ".next-yes-sales/**",
+      "node_modules/**",
+      "next-env.d.ts",
+      "scripts/**",
+      "screenshots/**",
+    ],
   },
 ];
 

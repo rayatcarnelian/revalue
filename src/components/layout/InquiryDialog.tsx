@@ -180,15 +180,12 @@ function InquiryDialogBody({ inquiryTarget }: { inquiryTarget: InquiryTarget }) 
               <div className="rounded-lg border border-emerald-900/20 bg-status-verified-bg p-4 text-status-verified-fg">
                 <div className="flex items-center gap-2 font-display text-sm font-semibold">
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Recorded locally as {submittedId} — Live inside Yes Sales Sourcing Desk
+                  Request recorded as {submittedId} — Routed to ReValue Sourcing Team
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed">
-                  No external email or WhatsApp message was sent. Open{" "}
-                  <a href="/yes-sales" className="font-semibold underline">
-                    Yes Sales Sourcing Desk →
-                  </a>{" "}
-                  to match this request against Malaysian dealers, draft a WhatsApp quote, and
-                  convert it into a deal.
+                  Your inquiry has been logged securely for our commercial desk to verify stock,
+                  check Malaysian dealer supply, and prepare an indicative quotation. (Pre-launch
+                  prototype: no external email or WhatsApp message was sent.)
                 </p>
               </div>
 
@@ -222,13 +219,7 @@ function InquiryDialogBody({ inquiryTarget }: { inquiryTarget: InquiryTarget }) 
                 </ol>
               </div>
 
-              <div className="flex items-center justify-between gap-2.5">
-                <a
-                  href="/yes-sales"
-                  className="rounded-lg border border-forest bg-surface px-4 py-2.5 text-xs font-semibold text-forest hover:bg-sage-tint"
-                >
-                  Open in Yes Sales Desk →
-                </a>
+              <div className="flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={resetAndClose}

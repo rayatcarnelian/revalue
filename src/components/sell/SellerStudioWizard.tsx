@@ -391,10 +391,10 @@ export function SellerStudioWizard() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/yes-sales"
+            href="/marketplace"
             className="inline-flex h-11 items-center rounded-lg bg-forest px-5 text-xs font-semibold text-ivory hover:bg-forest-hover"
           >
-            Review &amp; Approve in Yes Sales →
+            Browse ReValue Marketplace →
           </Link>
           <button
             type="button"

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { RegionEnum, SectorEnum, parseSanitizedResearchCsv, sanitizeText } from "@/domain/validation";
+import { getAppSurface } from "@/lib/platform";
+import { getFounderSession } from "@/server/auth/founder-session";
 import { repository } from "@/server/repositories/local-demo-repository";
 
 const ActionSchema = z.discriminatedUnion("action", [
@@ -117,6 +119,18 @@ const ActionSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(request: Request) {
+  if (getAppSurface() === "revalue") {
+    return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
+  }
+
+  const session = await getFounderSession();
+  if (!session) {
+    return NextResponse.json(
+      { ok: false, error: "Founder authentication required." },
+      { status: 401 },
+    );
+  }
+
   try {
     const raw: unknown = await request.json();
     const parsed = ActionSchema.safeParse(raw);
