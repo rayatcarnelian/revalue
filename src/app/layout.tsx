@@ -29,7 +29,9 @@ export default function RootLayout({
   if (isYesSalesSurface) {
     return (
       <html lang="en">
-        <body className="min-h-dvh bg-[#111413] text-[#ECEEEB] antialiased">{children}</body>
+        <body className="min-h-dvh bg-[#111413] text-[#ECEEEB] antialiased">
+          <TrayProvider>{children}</TrayProvider>
+        </body>
       </html>
     );
   }
